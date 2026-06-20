@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Choose a Presentation Topic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Elegant, highly readable fonts pairing -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        /* Custom slide animation wrapper */
+        .slide-fade-enter {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease-out;
+        }
+        .slide-fade-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fullscreen styles to completely isolate and scale up presentation content */
+        body.fullscreen-mode {
+            overflow: hidden;
+        }
+        body.fullscreen-mode main {
+            grid-template-columns: 1fr !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100vw !important;
+            width: 100vw !important;
+            height: 100vh !important;
+        }
+        body.fullscreen-mode aside {
+            display: none !important;
+        }
+        body.fullscreen-mode section {
+            grid-column: span 4 / span 4 !important;
+            height: 100vh !important;
+            gap: 0 !important;
+        }
+        body.fullscreen-mode #slide-viewport {
+            border: none !important;
+            border-radius: 0 !important;
+            height: 100vh !important;
+            min-height: 100vh !important;
+            width: 100vw !important;
+            padding: 4rem !important;
+        }
+        body.fullscreen-mode #controls-toolbar {
+            display: none !important;
+        }
+
+        /* Huge text scales for Fullscreen Mode */
+        body.fullscreen-mode h2 {
+            font-size: 4.5rem !important;
+            line-height: 1.15 !important;
+        }
+        body.fullscreen-mode h3 {
+            font-size: 2.25rem !important;
+            line-height: 1.3 !important;
+        }
+        body.fullscreen-mode p, 
+        body.fullscreen-mode li,
+        body.fullscreen-mode span:not(.font-mono) {
+            font-size: 1.75rem !important;
+            line-height: 2.5rem !important;
+        }
+        body.fullscreen-mode blockquote {
+            font-size: 3rem !important;
+            line-height: 4rem !important;
+        }
+        body.fullscreen-mode cite {
+            font-size: 1.75rem !important;
+        }
+        body.fullscreen-mode img:not(.profile-img):not([alt="ITI Logo"]) {
+            max-height: 60vh !important;
+        }
+        body.fullscreen-mode .profile-img {
+            max-height: 60vh !important;
+            width: auto !important;
+            object-fit: contain !important;
+        }
+        body.fullscreen-mode .max-w-xl { max-w-4xl !important; }
+        body.fullscreen-mode .max-w-2xl { max-w-5xl !important; }
+        body.fullscreen-mode .max-w-3xl { max-w-6xl !important; }
+        body.fullscreen-mode .max-w-sm { max-w-lg !important; }
+        body.fullscreen-mode .max-w-md { max-w-2xl !important; }
+        body.fullscreen-mode .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 1.5rem !important;
+        }
+        body.fullscreen-mode .gap-6 {
+            gap: 2rem !important;
+        }
+        body.fullscreen-mode .min-h-\[180px\],
+        body.fullscreen-mode .min-h-\[200px\],
+        body.fullscreen-mode .min-h-\[220px\]{
+            min-height: 280px !important;
+        }
+
+        /* Specific fullscreen sizing overrides for the steps overview slide to prevent vertical overflow */
+        body.fullscreen-mode .steps-timeline {
+            gap: 0.75rem !important;
+            margin-top: 0.75rem !important;
+        }
+        body.fullscreen-mode .steps-timeline-item {
+            padding: 0.75rem 1.25rem !important;
+        }
+        body.fullscreen-mode .steps-timeline-item h3 {
+            font-size: 1.5rem !important;
+            line-height: 1.2 !important;
+        }
+        body.fullscreen-mode .steps-timeline-circle {
+            height: 2.25rem !important;
+            width: 2.25rem !important;
+            font-size: 1.1rem !important;
+        }
+        body.fullscreen-mode .steps-timeline-line {
+            left: 2.25rem !important;
+            top: 2.5rem !important;
+            bottom: 2.5rem !important;
+        }
+    </style>
+</head>
+<body class="bg-[#030712] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white overflow-x-hidden font-sans">
+
+    <!-- Main Dynamic Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- Sidebar Navigation Index (Left Panel) -->
+        <aside class="lg:col-span-1 bg-[#0b0f19] border border-gray-800 rounded-2xl p-4 flex flex-col justify-between max-h-[calc(100vh-140px)] overflow-y-auto">
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 px-2 flex justify-between items-center">
+                    <span>Slide Navigation</span>
+                    <span id="slide-count-indicator" class="text-orange-500 font-mono">1/27</span>
+                </h2>
+                <nav id="slide-list-nav" class="space-y-1">
+                    <!-- Dynamic Navigation items injected here -->
+                </nav>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-gray-800 text-center">
+                <p class="text-[11px] text-slate-500">Press Left/Right/Space on keyboard</p>
+            </div>
+        </aside>
+
+        <!-- Slide Frame Container (Center/Right Panel) -->
+        <section class="lg:col-span-3 flex flex-col gap-6">
+            <!-- Main Presentation Screen -->
+            <div id="slide-viewport" class="bg-[#0b0f19] border border-gray-800 rounded-2xl p-6 md:p-10 min-h-[500px] flex flex-col justify-between relative shadow-2xl overflow-hidden">
+                <!-- ITI Logo fixed in corner -->
+                <div class="absolute top-4 right-4 z-20 bg-[#030712]/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-800 flex items-center justify-center">
+                    <img src="download.png" class="h-6 md:h-8 w-auto object-contain" alt="ITI Logo">
+                </div>
+
+                <!-- Decorative Light Blobs (Pure CSS) -->
+                <div class="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-orange-500/5 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-45 -left-45 w-80 h-80 rounded-full bg-blue-500/5 blur-3xl pointer-events-none"></div>
+
+                <!-- Active Slide Content Injection Area -->
+                <div id="slide-body" class="relative z-10 flex-grow flex flex-col justify-center slide-fade-enter slide-fade-active">
+                    <!-- Slide layout template loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Presenter Toolbar & Controls -->
+            <div id="controls-toolbar" class="bg-[#0b0f19] border border-gray-800 rounded-2xl p-4 flex flex-row items-center justify-between shadow-xl">
+                <!-- Navigation controls -->
+                <div class="flex items-center gap-2 w-full justify-between sm:justify-start">
+                    <button onclick="prevSlide()" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-slate-200 border border-gray-800 rounded-xl text-xs font-bold uppercase tracking-wider transition active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-left text-orange-500"></i> Prev
+                    </button>
+                    <button onclick="nextSlide()" class="px-5 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition active:scale-95 flex items-center gap-2 shadow-lg shadow-orange-600/15">
+                        Next <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <!-- Fullscreen button -->
+                    <button onclick="toggleFullscreen()" id="fullscreen-btn" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-slate-200 border border-gray-800 rounded-xl text-xs font-bold uppercase tracking-wider transition active:scale-95 flex items-center gap-2 sm:ml-auto">
+                        <i class="fa-solid fa-expand text-orange-500"></i> Fullscreen
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Slides Database (27 Slides custom tailored for the user)
+        const slidesData = [
+            {
+                id: 1,
+                title: "Welcome",
+                slideTitle: "Welcome",
+                layout: "welcome",
+                heading: "Speak so People Listen",
+                subheading: "The Ultimate Guide to Choosing the Perfect Topic",
+                description: "Unlock the secrets to capturing attention, engaging any room, and delivering with absolute confidence."
+            },
+            {
+                id: 2,
+                title: "About Me",
+                slideTitle: "Presenter Profile",
+                layout: "profile",
+                image: "f573fe70-9005-440b-90e6-de67ae80356a.png",
+                heading: "About Me"
+            },
+            {
+                id: 3,
+                title: "Title & Hook",
+                slideTitle: "Welcome To My Presentation!",
+                layout: "intro",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop",
+                heading: "How to Choose a Good Presentation Topic",
+                points: [
+                    "Today we will learn how to find a topic that everyone loves."
+                ]
+            },
+            {
+                id: 4,
+                title: "Attention Question",
+                slideTitle: "Interactive Question",
+                layout: "question",
+                question: "Why Do People Lose Attention During a Presentation?"
+            },
+            {
+                id: 5,
+                title: "Attention Killers (1-2)",
+                slideTitle: "Why Do People Lose Attention? (Part 1)",
+                layout: "cards",
+                cardTitle1: "1. The Speaker Looks Bored",
+                cardText1: "If the speaker is not excited, the audience will be bored too. Energy is contagious!",
+                cardTitle2: "2. The Presentation Is Too Long",
+                cardText2: "Long presentations make people tired. Short and clear is always better."
+            },
+            {
+                id: 6,
+                title: "Attention Killers (3-4)",
+                slideTitle: "Why Do People Lose Attention? (Part 2)",
+                layout: "cards",
+                cardTitle1: "3. No Clear Value",
+                cardText1: "The audience must understand: Why is this topic important for me? What will I learn?",
+                cardTitle2: "4. No Examples",
+                cardText2: "A dry speech with only rules is boring. You need real-life situations and stories."
+            },
+            {
+                id: 7,
+                title: "Attention Killers (5-6)",
+                slideTitle: "Why Do People Lose Attention? (Part 3)",
+                layout: "cards",
+                cardTitle1: "5. No Interaction",
+                cardText1: "If the speaker only talks and never asks questions, the audience stays silent and disconnected.",
+                cardTitle2: "6. The Topic Is Just Boring",
+                cardText2: "If you choose a very dry topic, it is very hard to keep the room awake and interested."
+            },
+            {
+                id: 71,
+                title: "The Golden Rule",
+                slideTitle: "The Golden Rule of Public Speaking",
+                layout: "quote",
+                quote: "If your topic is interesting, people will listen and enjoy the experience.",
+                author: "The Most Important Truth"
+            },
+            {
+                id: 8,
+                title: "Who is it Important For?",
+                slideTitle: "Interactive Question",
+                layout: "question",
+                question: "Who is Choosing a Good Topic Important For?"
+            },
+            {
+                id: 9,
+                title: "Speaker Question",
+                slideTitle: "Interactive Question",
+                layout: "question",
+                question: "Why is it Important For the Speaker?"
+            },
+            {
+                id: 10,
+                title: "Why Important: Speaker",
+                slideTitle: "Why It Matters: For the Speaker",
+                layout: "icon-points",
+                icon1: "fa-solid fa-heart-pulse text-orange-500",
+                title1: "It Gives You High Confidence",
+                text1: "When you love your topic, you do not feel nervous. You feel excited to talk.",
+                icon2: "fa-solid fa-face-smile text-amber-400",
+                title2: "Your Body Language Becomes Better",
+                text2: "You will smile naturally, use your hands comfortably, and connect with everyone."
+            },
+            {
+                id: 11,
+                title: "Audience Question",
+                slideTitle: "Interactive Question",
+                layout: "question",
+                question: "Why is it Important For the Audience?"
+            },
+            {
+                id: 12,
+                title: "Why Important: Audience",
+                slideTitle: "Why It Matters: For the Audience",
+                layout: "icon-points",
+                icon1: "fa-solid fa-users text-blue-400",
+                title1: "It Keeps the Audience Silent & Focused",
+                text1: "A great topic grabs people's brains. They stop looking at their phones.",
+                icon2: "fa-solid fa-comments text-emerald-400",
+                title2: "It Sparks Many Questions",
+                text2: "People will want to talk to you after you finish, which makes you look like an expert."
+            },
+            {
+                id: 13,
+                title: "Presentation Question",
+                slideTitle: "Interactive Question",
+                layout: "question",
+                question: "Why is it Important For the Presentation?"
+            },
+            {
+                id: 14,
+                title: "Why Important: Presentation",
+                slideTitle: "Why It Matters: For the Presentation",
+                layout: "icon-points",
+                icon1: "fa-solid fa-hourglass-half text-rose-400",
+                title1: "It Helps You Manage Your Time",
+                text1: "A focused topic makes it easy to fill the 30-minute block without rushing.",
+                icon2: "fa-solid fa-route text-indigo-400",
+                title2: "It Gives Your Presentation a Clear Path",
+                text2: "You will have a clear start, a clear middle, and a clear end."
+            },
+            {
+                id: 15,
+                title: "Common Mistakes (1)",
+                slideTitle: "Common Mistakes: Picking Too Broad!",
+                layout: "comparison",
+                badTitle: "Wrong Way (Too Huge)",
+                badText: "Topic: 'Technology' <br>Why it fails: This topic is way too big. You cannot explain all of technology in 30 minutes. You will rush and confuse people.",
+                goodTitle: "Right Way (Focused)",
+                goodText: "Topic: 'How Smart Phones Affect Our Sleep' <br>Why it works: It is small, simple, and very interesting for everyone in the room."
+            },
+            {
+                id: 16,
+                title: "Common Mistakes (2)",
+                slideTitle: "Common Mistakes: Too Technical & Hard!",
+                layout: "comparison",
+                badTitle: "Wrong Way (Too Difficult)",
+                badText: "Topic: 'Advanced Quantum Computing Math' <br>Why it fails: It has too many complex words. The audience will get lost in 2 minutes.",
+                goodTitle: "Right Way (Easy to Understand)",
+                goodText: "Topic: 'Simple Ways to Secure Your Personal Data' <br>Why it works: Everyone uses a phone and wants to keep their passwords safe. It is useful."
+            },
+            {
+                id: 17,
+                title: "Common Mistakes (3)",
+                slideTitle: "Common Mistakes: Ignoring the Audience",
+                layout: "comparison",
+                badTitle: "Wrong Way (Selfish Topic)",
+                badText: "Topic: 'The History of My Favorite Video Game' <br>Why it fails: Unless everyone in the room plays this specific game, they will not care about it.",
+                goodTitle: "Right Way (Shared Interest)",
+                goodText: "Topic: 'The Benefits of Playing Casual Games' <br>Why it works: It connects a fun hobby to mental health, which is interesting to everyone."
+            },
+            {
+                id: 19,
+                title: "The 5 Steps",
+                slideTitle: "Roadmap: 5 Steps to Choose Your Topic",
+                layout: "steps-overview",
+                steps: [
+                    { title: "STEP 1 - START WITH YOURSELF" },
+                    { title: "STEP 2 - ANALYZE THE AUDIENCE" },
+                    { title: "STEP 3 - INFORMATION SEARCH" },
+                    { title: "STEP 4 - PRESENTATION STRUCTURE" },
+                    { title: "STEP 5 - PRACTICE & PACING" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Step 1: Interests",
+                slideTitle: "Step 1: Focus on Your Interests",
+                stepNum: "STEP 1 - START WITH YOURSELF",
+                layout: "step-cards",
+                cards: [
+                    { title: "List your passions", text: "Write down three things you love and know very well, then choose the easiest one to talk about." },
+                    { title: "Control your fear", text: "Choose a topic that you really care about, because this will make you feel confident and less nervous." },
+                    { title: "Use your energy", text: "Show your natural excitement during the talk to make the presentation fun for everyone." }
+                ]
+            },
+            {
+                id: 21,
+                title: "Step 2: Audience",
+                slideTitle: "Step 2: Understand Your Audience",
+                stepNum: "STEP 2 - ANALYZE THE AUDIENCE",
+                layout: "step-cards",
+                cards: [
+                    { title: "Study the room", text: "Look at your audience and think about their age, their interests, and where they come from." },
+                    { title: "Solve their problems", text: "Pick a topic that helps them solve a real problem they face in their daily lives." },
+                    { title: "Check their needs", text: "Ask yourself why the audience will care about this topic, and make sure it meets their needs." }
+                ]
+            },
+            {
+                id: 22,
+                title: "Step 3: Information",
+                slideTitle: "Step 3: Check Available Information",
+                stepNum: "STEP 3 - INFORMATION SEARCH",
+                layout: "step-cards",
+                cards: [
+                    { title: "Search online", text: "Do a quick search online to find simple facts, clean photos, and interesting stories." },
+                    { title: "Avoid complex data", text: "Do not use difficult scientific papers or complicated numbers that might confuse people." },
+                    { title: "Use real stories", text: "Use simple and true facts that are easy to find and verify to make your topic strong." }
+                ]
+            },
+            {
+                id: 23,
+                title: "Step 4: Structuring",
+                slideTitle: "Step 4: Narrow & Structure",
+                stepNum: "STEP 4 - PRESENTATION STRUCTURE",
+                layout: "step-cards",
+                cards: [
+                    { title: "Narrow your focus", text: "Make your topic small and very specific instead of choosing a huge, general area." },
+                    { title: "Plan your path", text: "Organize your presentation with a strong opening, clear main points, and a simple summary." }
+                ]
+            },
+            {
+                id: 24,
+                title: "Step 5: Practice",
+                slideTitle: "Step 5: Practice & Timing",
+                stepNum: "STEP 5 - PRACTICE & PACING",
+                layout: "step-cards",
+                cards: [
+                    { title: "Rehearse slowly", text: "Practice speaking slowly and clearly while looking at your audience's eyes." },
+                    { title: "Test your timing", text: "Practice your speech with a timer so you do not run out of time during the 30 minutes." }
+                ]
+            },
+            {
+                id: 25,
+                title: "The Golden Formula",
+                slideTitle: "The Golden Formula for a Good Topic",
+                layout: "formula",
+                title1: "My Interest",
+                text1: "You must like the topic deeply.",
+                title2: "Audience Need",
+                text2: "The audience must find it useful.",
+                title3: "Information",
+                text3: "Easy facts and stories must exist."
+            },
+            {
+                id: 26,
+                title: "Educational Video",
+                slideTitle: "Let's Watch a Simple Video Guide!",
+                layout: "video",
+                videoUrl: "A%20Song%20About%20Hating%20Public%20Speaking.%20Do%20you%20feel%20like%20this_.mp4"
+            },
+            {
+                id: 27,
+                title: "Summary & Q&A",
+                slideTitle: "Summary & Questions!",
+                layout: "summary",
+                bullets: [
+                    "1. Always pick a topic you enjoy speaking about.",
+                    "2. Make the topic small and highly focused.",
+                    "3. Think about what your audience wants to learn.",
+                    "4. Use the Golden Formula: Interest + Audience + Information."
+                ]
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        // Initialize Slideshow App
+        window.onload = function() {
+            buildSidebarNav();
+            renderSlide(0);
+        };
+
+        // Render slide based on index
+        function renderSlide(index) {
+            currentSlideIndex = index;
+            const slide = slidesData[index];
+            
+            // Update active item in sidebar
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, idx) => {
+                if (idx === index) {
+                    item.classList.add('bg-orange-600', 'text-white');
+                    item.classList.remove('text-slate-400', 'hover:bg-gray-800/60');
+                } else {
+                    item.classList.remove('bg-orange-600', 'text-white');
+                    item.classList.add('text-slate-400', 'hover:bg-gray-800/60');
+                }
+            });
+
+            // Update Indicator
+            document.getElementById('slide-count-indicator').innerText = `${index + 1}/${slidesData.length}`;
+
+            // Render Layout inside Viewport
+            const viewport = document.getElementById('slide-body');
+            viewport.innerHTML = ''; // Clear old content
+            
+            // Load custom slide layout based on type
+            let layoutHtml = '';
+            
+            if (slide.layout === 'welcome') {
+                layoutHtml = `
+                    <div class="flex flex-col items-center justify-center py-8 text-center max-w-4xl mx-auto gap-8 relative">
+                        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 bg-gray-900/40 backdrop-blur-xl border border-gray-800/80 p-10 md:p-14 rounded-[2rem] shadow-2xl flex flex-col gap-5 max-w-2xl mx-auto transition-all duration-500 hover:border-orange-500/40">
+                            <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center justify-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> WELCOME
+                            </span>
+                            
+                            <h1 class="text-3xl md:text-4xl font-serif text-slate-300 italic font-semibold">Welcome to the Presentation</h1>
+                            
+                            <h2 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight">${slide.heading}</h2>
+                            
+                            <h3 class="text-xl md:text-2xl font-sans font-semibold text-orange-400/90 tracking-wide">${slide.subheading}</h3>
+                            
+                            <div class="h-1 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mx-auto my-1"></div>
+                            
+                            <p class="text-slate-300 text-lg md:text-xl font-light leading-relaxed">${slide.description}</p>
+                            
+                            <button onclick="nextSlide()" class="mt-4 mx-auto px-8 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white rounded-xl text-sm font-bold uppercase tracking-wider transition duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-orange-600/20 flex items-center gap-3">
+                                Start Presentation <i class="fa-solid fa-circle-play animate-pulse"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'profile') {
+                layoutHtml = `
+                    <div class="flex flex-col items-center justify-center py-4 text-center max-w-xl mx-auto gap-6">
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold text-white leading-tight">${slide.heading}</h2>
+                        <div class="h-1.5 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full"></div>
+                        <div class="flex items-center justify-center bg-[#0b0f19] p-3 rounded-2xl border border-gray-800 shadow-xl max-w-full overflow-hidden">
+                            <img src="${slide.image}" class="profile-img max-h-[40vh] md:max-h-[45vh] w-auto object-contain rounded-xl" alt="Profile image">
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'intro') {
+                layoutHtml = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-4">
+                        <div class="flex flex-col gap-4">
+                            <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> PRESENTATION START
+                            </span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold text-white leading-tight">${slide.heading}</h2>
+                            <div class="h-1.5 w-20 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full my-2"></div>
+                            <div class="space-y-2 text-slate-300 text-lg">
+                                ${slide.points.map(p => `<p class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-orange-500 text-sm"></i> ${p}</p>`).join('')}
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="relative w-full max-w-sm rounded-2xl overflow-hidden border-2 border-gray-800 shadow-xl aspect-square">
+                                <img src="${slide.image}" class="w-full h-full object-cover grayscale opacity-90" alt="Brainstorming thoughtfully">
+                                <div class="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-3 rounded-xl border border-gray-800">
+                                    <p class="text-xs text-orange-400 font-semibold uppercase tracking-wider">Speaker Situation:</p>
+                                    <p class="text-xs text-slate-300">Searching for an idea... Confused & Thinking deeply!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'question') {
+                layoutHtml = `
+                    <div class="flex flex-col items-center justify-center text-center max-w-3xl mx-auto py-8">
+                        <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center gap-2 mb-4">
+                            <span class="h-2.5 w-2.5 rounded-full bg-orange-500 animate-ping"></span> Interactive Question
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-serif text-slate-100 font-bold leading-relaxed mb-6">
+                            ${slide.question}
+                        </h2>
+                        <div class="h-1.5 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mb-6"></div>
+                        <p class="text-slate-400 text-lg md:text-xl">What are your thoughts? Tell me your experiences.</p>
+                    </div>
+                `;
+            } else if (slide.layout === 'cards') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-900/60 border border-gray-800 p-6 md:p-8 rounded-2xl shadow-lg flex flex-col justify-center min-h-[180px]">
+                                <h3 class="text-xl font-bold text-orange-500 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> ${slide.cardTitle1}
+                                </h3>
+                                <p class="text-slate-300 text-base md:text-lg leading-relaxed">${slide.cardText1}</p>
+                            </div>
+                            <div class="bg-gray-900/60 border border-gray-800 p-6 md:p-8 rounded-2xl shadow-lg flex flex-col justify-center min-h-[180px]">
+                                <h3 class="text-xl font-bold text-orange-500 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> ${slide.cardTitle2}
+                                </h3>
+                                <p class="text-slate-300 text-base md:text-lg leading-relaxed">${slide.cardText2}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'steps-overview') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6 max-w-xl mx-auto py-2 relative">
+                        <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center gap-2 mb-1">
+                            <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> SYSTEM ROADMAP
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 leading-tight mb-4">${slide.slideTitle}</h2>
+                        
+                        <!-- Timeline chain wrapper -->
+                        <div class="steps-timeline relative flex flex-col gap-5 mt-4 pl-4">
+                            <!-- Chain connector line -->
+                            <div class="steps-timeline-line absolute left-9 top-6 bottom-6 w-1 bg-gradient-to-b from-orange-500 to-amber-500 rounded-full z-0"></div>
+                            
+                            ${slide.steps.map((st, i) => `
+                                <div class="steps-timeline-item relative z-10 flex items-center gap-5 bg-gray-900/60 border border-gray-800 p-4 rounded-2xl shadow-lg hover:border-orange-500/30 transition duration-300">
+                                    <div class="steps-timeline-circle h-10 w-10 rounded-full bg-orange-600 text-white flex items-center justify-center text-base font-bold border border-orange-500 shrink-0 shadow-lg shadow-orange-500/25">${i + 1}</div>
+                                    <div class="text-left">
+                                        <h3 class="text-base md:text-lg font-bold text-white uppercase tracking-wider">${st.title}</h3>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'step-cards') {
+                const cols = slide.cards.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3';
+                layoutHtml = `
+                    <div class="flex flex-col gap-6 max-w-5xl mx-auto py-2">
+                        <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center gap-2 mb-1">
+                            <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> ${slide.stepNum}
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 leading-tight mb-2">${slide.slideTitle}</h2>
+                        <div class="grid ${cols} gap-6 mt-4">
+                            ${slide.cards.map((c, i) => `
+                                <div class="bg-gray-900/60 border border-gray-800 p-6 md:p-8 rounded-2xl shadow-lg flex flex-col justify-between hover:border-orange-500/30 transition duration-300">
+                                    <div>
+                                        <div class="h-8 w-8 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-sm font-bold mb-4">${i + 1}</div>
+                                        <h3 class="text-xl font-bold text-white mb-3">${c.title}</h3>
+                                        <p class="text-slate-300 text-base md:text-lg leading-relaxed">${c.text}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'read-cards') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl shadow-lg flex flex-col min-h-[220px]">
+                                <h3 class="text-lg font-bold text-orange-500 mb-2 flex items-center gap-2">
+                                    <span class="h-6 w-6 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-xs font-bold">1</span>
+                                    ${slide.cardTitle1}
+                                </h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${slide.cardText1}</p>
+                            </div>
+                            <div class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl shadow-lg flex flex-col min-h-[220px]">
+                                <h3 class="text-lg font-bold text-orange-500 mb-2 flex items-center gap-2">
+                                    <span class="h-6 w-6 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-xs font-bold">2</span>
+                                    ${slide.cardTitle2}
+                                </h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${slide.cardText2}</p>
+                            </div>
+                            <div class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl shadow-lg flex flex-col min-h-[220px]">
+                                <h3 class="text-lg font-bold text-orange-500 mb-2 flex items-center gap-2">
+                                    <span class="h-6 w-6 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-xs font-bold">3</span>
+                                    ${slide.cardTitle3}
+                                </h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${slide.cardText3}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'read-cards-two') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-900/60 border border-gray-800 p-6 md:p-8 rounded-2xl shadow-lg flex flex-col min-h-[200px]">
+                                <h3 class="text-lg font-bold text-orange-500 mb-3 flex items-center gap-2">
+                                    <span class="h-6 w-6 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-xs font-bold">4</span>
+                                    ${slide.cardTitle1}
+                                </h3>
+                                <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.cardText1}</p>
+                            </div>
+                            <div class="bg-gray-900/60 border border-gray-800 p-6 md:p-8 rounded-2xl shadow-lg flex flex-col min-h-[200px]">
+                                <h3 class="text-lg font-bold text-orange-500 mb-3 flex items-center gap-2">
+                                    <span class="h-6 w-6 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center text-xs font-bold">5</span>
+                                    ${slide.cardTitle2}
+                                </h3>
+                                <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.cardText2}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'quote') {
+                layoutHtml = `
+                    <div class="flex flex-col items-center justify-center text-center max-w-3xl mx-auto py-8">
+                        <i class="fa-solid fa-quote-left text-5xl md:text-6xl text-orange-500/20 mb-6"></i>
+                        <blockquote class="text-2xl md:text-4xl font-serif text-slate-100 font-medium leading-relaxed italic mb-6">
+                            "${slide.quote}"
+                        </blockquote>
+                        <div class="h-1 w-12 bg-orange-500 rounded-full mb-4"></div>
+                        <cite class="text-orange-500 font-bold tracking-widest uppercase text-sm not-italic">${slide.author}</cite>
+                    </div>
+                `;
+            } else if (slide.layout === 'icon-points') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                            <div class="flex gap-4 p-5 rounded-xl bg-gray-900/40 border border-gray-800">
+                                <div class="text-3xl mt-1"><i class="${slide.icon1}"></i></div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">${slide.title1}</h3>
+                                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.text1}</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-5 rounded-xl bg-gray-900/40 border border-gray-800">
+                                <div class="text-3xl mt-1"><i class="${slide.icon2}"></i></div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-2">${slide.title2}</h3>
+                                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.text2}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'comparison') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Negative Card -->
+                            <div class="bg-rose-950/20 border border-rose-500/20 p-6 rounded-2xl flex flex-col justify-between min-h-[220px]">
+                                <div>
+                                    <span class="bg-rose-500/10 text-rose-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider mb-3 inline-block">
+                                        <i class="fa-solid fa-xmark-circle"></i> Don't Do This
+                                    </span>
+                                    <h3 class="text-xl font-bold text-rose-300 mb-3">${slide.badTitle}</h3>
+                                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.badText}</p>
+                                </div>
+                            </div>
+                            <!-- Positive Card -->
+                            <div class="bg-emerald-950/20 border border-emerald-500/20 p-6 rounded-2xl flex flex-col justify-between min-h-[220px]">
+                                <div>
+                                    <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider mb-3 inline-block">
+                                        <i class="fa-solid fa-check-circle"></i> Recommended
+                                    </span>
+                                    <h3 class="text-xl font-bold text-emerald-300 mb-3">${slide.goodTitle}</h3>
+                                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">${slide.goodText}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'formula') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        
+                        <!-- Mathematical representation style layout -->
+                        <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 py-4 text-center">
+                            
+                            <div class="flex-1 bg-gray-900/60 border border-orange-500/30 p-5 rounded-2xl flex flex-col justify-center items-center">
+                                <div class="h-10 w-10 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-heart text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-lg mb-1">${slide.title1}</h3>
+                                <p class="text-xs text-slate-400">${slide.text1}</p>
+                            </div>
+
+                            <div class="flex items-center justify-center text-orange-500 font-bold text-3xl my-1 md:my-0">+</div>
+
+                            <div class="flex-1 bg-gray-900/60 border border-blue-500/30 p-5 rounded-2xl flex flex-col justify-center items-center">
+                                <div class="h-10 w-10 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-users text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-lg mb-1">${slide.title2}</h3>
+                                <p class="text-xs text-slate-400">${slide.text2}</p>
+                            </div>
+
+                            <div class="flex items-center justify-center text-orange-500 font-bold text-3xl my-1 md:my-0">+</div>
+
+                            <div class="flex-1 bg-gray-900/60 border border-emerald-500/30 p-5 rounded-2xl flex flex-col justify-center items-center">
+                                <div class="h-10 w-10 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-book-open text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-lg mb-1">${slide.title3}</h3>
+                                <p class="text-xs text-slate-400">${slide.text3}</p>
+                            </div>
+
+                            <div class="flex items-center justify-center text-emerald-500 font-bold text-3xl my-1 md:my-0">=</div>
+
+                            <div class="flex-1 bg-gradient-to-br from-orange-600 to-amber-600 p-5 rounded-2xl flex flex-col justify-center items-center shadow-lg shadow-orange-500/10 text-white">
+                                <div class="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-trophy text-lg text-white"></i>
+                                </div>
+                                <h3 class="font-bold text-white text-lg mb-1">GOOD TOPIC</h3>
+                                <p class="text-xs text-orange-100">Absolute Success!</p>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'bullet-list') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <ul class="space-y-4 max-w-2xl">
+                            ${slide.bullets.map(b => `
+                                <li class="flex items-start gap-3 bg-gray-900/30 p-4 rounded-xl border border-gray-800 hover:border-orange-500/20 transition">
+                                    <span class="text-orange-500 text-xl mt-0.5"><i class="fa-solid fa-circle-arrow-right"></i></span>
+                                    <span class="text-slate-300 text-base md:text-lg leading-relaxed">${b}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            } else if (slide.layout === 'video') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-4">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-1">${slide.slideTitle}</h2>
+                        <p class="text-slate-400 text-sm">Watch this short video guide.</p>
+                        <div class="relative w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-800 aspect-video">
+                            <!-- HTML5 Video Player playing local video -->
+                            <video class="w-full h-full object-contain bg-black" controls>
+                                <source src="${slide.videoUrl}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'summary') {
+                layoutHtml = `
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-white border-l-4 border-orange-500 pl-4 mb-2">${slide.slideTitle}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <ul class="space-y-3">
+                                ${slide.bullets.map(b => `
+                                    <li class="flex items-center gap-3 bg-gray-900/40 p-3 rounded-lg border border-gray-800">
+                                        <i class="fa-solid fa-check text-emerald-400 text-lg"></i>
+                                        <span class="text-slate-300 text-sm md:text-base">${b}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <div class="bg-gradient-to-br from-[#121b2e] to-[#0e1626] border border-orange-500/20 p-6 rounded-2xl text-center">
+                                <div class="inline-flex h-14 w-14 rounded-full bg-orange-500/10 text-orange-400 items-center justify-center mb-4">
+                                    <i class="fa-solid fa-hands-clapping text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-serif font-bold text-white mb-2">Thank You!</h3>
+                                <p class="text-sm text-slate-400 mb-4">You did a great job today. It is time for questions.</p>
+                                <span class="bg-orange-500 text-white font-bold text-xs px-4 py-2 rounded-full uppercase tracking-widest">Q & A Session</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            viewport.innerHTML = layoutHtml;
+
+            // Trigger Animation
+            setTimeout(() => {
+                viewport.classList.remove('slide-fade-enter');
+            }, 50);
+        }
+
+        // Build left sidebar navigation menu dynamically
+        function buildSidebarNav() {
+            const nav = document.getElementById('slide-list-nav');
+            nav.innerHTML = ''; // clear old items
+            
+            slidesData.forEach((slide, index) => {
+                const item = document.createElement('button');
+                item.className = 'nav-item w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition flex items-center gap-3 active:scale-[0.98]';
+                item.innerHTML = `
+                    <span class="h-5 w-5 rounded-full bg-gray-800 text-slate-300 flex items-center justify-center font-mono text-[10px] border border-gray-700 font-bold">${index + 1}</span>
+                    <span class="truncate">${slide.title}</span>
+                `;
+                item.onclick = function() {
+                    renderSlide(index);
+                };
+                nav.appendChild(item);
+            });
+        }
+
+        // Slide controllers
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                renderSlide(currentSlideIndex + 1);
+            } else {
+                // Wrap to beginning
+                renderSlide(0);
+            }
+        }
+
+        // Fullscreen toggle function
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                elem.requestFullscreen().then(() => {
+                    document.body.classList.add('fullscreen-mode');
+                }).catch(err => {
+                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+                document.body.classList.remove('fullscreen-mode');
+            }
+        }
+
+        // Sync fullscreen state change (e.g. Escape key or exit fullscreen button)
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                document.body.classList.add('fullscreen-mode');
+            } else {
+                document.body.classList.remove('fullscreen-mode');
+            }
+        });
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                renderSlide(currentSlideIndex - 1);
+            } else {
+                // Wrap to end
+                renderSlide(slidesData.length - 1);
+            }
+        }
+
+        // Standard Keyboard Support
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Touch swipe support (Mobile friendly)
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        const gestureZone = document.getElementById('slide-viewport');
+        
+        gestureZone.addEventListener('touchstart', function(event) {
+            touchstartX = event.changedTouches[0].screenX;
+        }, false);
+
+        gestureZone.addEventListener('touchend', function(event) {
+            touchendX = event.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) {
+                // Swipe Left
+                nextSlide();
+            }
+            if (touchendX > touchstartX + 50) {
+                // Swipe Right
+                prevSlide();
+            }
+        }
+    </script>
+</body>
+</html>
