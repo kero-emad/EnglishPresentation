@@ -151,6 +151,17 @@
             top: 2.5rem !important;
             bottom: 2.5rem !important;
         }
+        body.fullscreen-mode .slide-footer {
+            font-size: 1.25rem !important;
+            margin-top: 1.5rem !important;
+        }
+        body.fullscreen-mode .slide-footer img {
+            height: 2.25rem !important;
+            width: 2.25rem !important;
+        }
+        body.fullscreen-mode .slide-footer span {
+            font-size: 1.25rem !important;
+        }
     </style>
 </head>
 <body class="bg-[#030712] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white overflow-x-hidden font-sans">
@@ -191,6 +202,14 @@
                 <!-- Active Slide Content Injection Area -->
                 <div id="slide-body" class="relative z-10 flex-grow flex flex-col justify-center slide-fade-enter slide-fade-active">
                     <!-- Slide layout template loaded dynamically -->
+                </div>
+
+                <!-- Slide Footer Link -->
+                <div class="slide-footer mt-4 pt-2 border-t border-gray-800/40 flex justify-between items-center text-xs text-slate-500 relative z-10">
+                    <span class="font-light">How to Choose a Topic</span>
+                    <a href="https://english-presentation-rho.vercel.app/" target="_blank" class="hover:text-orange-500 transition-colors flex items-center gap-1 font-mono text-slate-400">
+                        english-presentation-rho.vercel.app <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    </a>
                 </div>
             </div>
 
@@ -524,28 +543,42 @@
             
             if (slide.layout === 'welcome') {
                 layoutHtml = `
-                    <div class="flex flex-col items-center justify-center py-8 text-center max-w-4xl mx-auto gap-8 relative">
+                    <div class="flex flex-col items-center justify-center py-4 text-center lg:text-left max-w-5xl mx-auto gap-6 relative">
                         <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none"></div>
                         <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
 
-                        <div class="relative z-10 bg-gray-900/40 backdrop-blur-xl border border-gray-800/80 p-10 md:p-14 rounded-[2rem] shadow-2xl flex flex-col gap-5 max-w-2xl mx-auto transition-all duration-500 hover:border-orange-500/40">
-                            <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center justify-center gap-2">
-                                <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> WELCOME
-                            </span>
-                            
-                            <h1 class="text-3xl md:text-4xl font-serif text-slate-300 italic font-semibold">Welcome to the Presentation</h1>
-                            
-                            <h2 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight">${slide.heading}</h2>
-                            
-                            <h3 class="text-xl md:text-2xl font-sans font-semibold text-orange-400/90 tracking-wide">${slide.subheading}</h3>
-                            
-                            <div class="h-1 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mx-auto my-1"></div>
-                            
-                            <p class="text-slate-300 text-lg md:text-xl font-light leading-relaxed">${slide.description}</p>
-                            
-                            <button onclick="nextSlide()" class="mt-4 mx-auto px-8 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white rounded-xl text-sm font-bold uppercase tracking-wider transition duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-orange-600/20 flex items-center gap-3">
-                                Start Presentation <i class="fa-solid fa-circle-play animate-pulse"></i>
-                            </button>
+                        <div class="relative z-10 bg-gray-900/40 backdrop-blur-xl border border-gray-800/80 p-8 md:p-10 rounded-[2rem] shadow-2xl w-full grid grid-cols-1 lg:grid-cols-5 gap-8 items-center transition-all duration-500 hover:border-orange-500/40">
+                            <!-- Left Info Column -->
+                            <div class="lg:col-span-3 flex flex-col gap-4 text-center lg:text-left items-center lg:items-start">
+                                <span class="text-xs font-bold text-orange-500 uppercase tracking-widest flex items-center gap-2">
+                                    <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span> WELCOME
+                                </span>
+                                
+                                <h1 class="text-2xl md:text-3xl font-serif text-slate-300 italic font-semibold">Welcome to the Presentation</h1>
+                                
+                                <h2 class="text-4xl md:text-6xl font-serif font-bold text-white leading-tight">${slide.heading}</h2>
+                                
+                                <h3 class="text-lg md:text-xl font-sans font-semibold text-orange-400/90 tracking-wide">${slide.subheading}</h3>
+                                
+                                <div class="h-1 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full my-1"></div>
+                                
+                                <p class="text-slate-300 text-base md:text-lg font-light leading-relaxed max-w-xl">${slide.description}</p>
+                                
+                                <button onclick="nextSlide()" class="mt-4 px-8 py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white rounded-xl text-sm font-bold uppercase tracking-wider transition duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-orange-600/20 flex items-center gap-3">
+                                    Start Presentation <i class="fa-solid fa-circle-play animate-pulse"></i>
+                                </button>
+                            </div>
+
+                            <!-- Right QR Column -->
+                            <div class="lg:col-span-2 flex flex-col items-center justify-center gap-4 bg-black/40 border border-gray-800/60 p-6 md:p-8 rounded-2xl w-full max-w-xs mx-auto">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Scan to Follow on Phone</span>
+                                <div class="bg-white p-3 rounded-2xl shadow-xl flex items-center justify-center transition-transform hover:scale-105 duration-300">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://english-presentation-rho.vercel.app/" class="h-36 w-36 md:h-44 md:w-44 object-contain" alt="QR Code">
+                                </div>
+                                <p class="text-[11px] font-mono text-slate-400 text-center leading-normal">
+                                    Point your camera here to view presentation slides on your device.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -863,12 +896,19 @@
                                     </li>
                                 `).join('')}
                             </ul>
-                            <div class="bg-gradient-to-br from-[#121b2e] to-[#0e1626] border border-orange-500/20 p-6 rounded-2xl text-center">
-                                <div class="inline-flex h-14 w-14 rounded-full bg-orange-500/10 text-orange-400 items-center justify-center mb-4">
-                                    <i class="fa-solid fa-hands-clapping text-2xl"></i>
+                            <div class="bg-gradient-to-br from-[#121b2e] to-[#0e1626] border border-orange-500/20 p-6 rounded-2xl text-center flex flex-col items-center justify-center">
+                                <div class="flex items-center justify-center gap-4 mb-4">
+                                    <div class="inline-flex h-12 w-12 rounded-full bg-orange-500/10 text-orange-400 items-center justify-center">
+                                        <i class="fa-solid fa-hands-clapping text-xl"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <h3 class="text-2xl font-serif font-bold text-white">Thank You!</h3>
+                                        <p class="text-[11px] text-slate-400">Scan to open the presentation online</p>
+                                    </div>
                                 </div>
-                                <h3 class="text-2xl font-serif font-bold text-white mb-2">Thank You!</h3>
-                                <p class="text-sm text-slate-400 mb-4">You did a great job today. It is time for questions.</p>
+                                <div class="bg-white p-2 rounded-xl mb-4 border border-gray-800 shadow-md">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://english-presentation-rho.vercel.app/" class="w-24 h-24 md:w-28 md:h-28" alt="Scan to view website">
+                                </div>
                                 <span class="bg-orange-500 text-white font-bold text-xs px-4 py-2 rounded-full uppercase tracking-widest">Q & A Session</span>
                             </div>
                         </div>
