@@ -190,6 +190,9 @@
         <section class="lg:col-span-3 flex flex-col gap-6">
             <!-- Main Presentation Screen -->
             <div id="slide-viewport" class="bg-[#0b0f19] border border-gray-800 rounded-2xl p-6 md:p-10 min-h-[500px] flex flex-col justify-between relative shadow-2xl overflow-hidden">
+                <!-- Slide Progress Bar -->
+                <div id="slide-progress-bar" class="absolute top-0 left-0 h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 transition-all duration-300 z-30" style="width: 0%"></div>
+
                 <!-- ITI Logo fixed in corner -->
                 <div class="absolute top-4 right-4 z-20 bg-[#030712]/60 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-800 flex items-center justify-center">
                     <img src="download.png" class="h-6 md:h-8 w-auto object-contain" alt="ITI Logo">
@@ -242,15 +245,8 @@
                 layout: "welcome",
                 heading: "Speak so People Listen",
                 subheading: "The Ultimate Guide to Choosing the Perfect Topic",
-                description: "Unlock the secrets to capturing attention, engaging any room, and delivering with absolute confidence."
-            },
-            {
-                id: 2,
-                title: "About Me",
-                slideTitle: "Presenter Profile",
-                layout: "profile",
-                image: "f573fe70-9005-440b-90e6-de67ae80356a.png",
-                heading: "About Me"
+                presenter: "Kerolos Emad",
+                image: "f573fe70-9005-440b-90e6-de67ae80356a.png"
             },
             {
                 id: 3,
@@ -534,6 +530,10 @@
             // Update Indicator
             document.getElementById('slide-count-indicator').innerText = `${index + 1}/${slidesData.length}`;
 
+            // Update Progress Bar
+            const progressPercent = (index / (slidesData.length - 1)) * 100;
+            document.getElementById('slide-progress-bar').style.width = `${progressPercent}%`;
+
             // Render Layout inside Viewport
             const viewport = document.getElementById('slide-body');
             viewport.innerHTML = ''; // Clear old content
@@ -562,7 +562,16 @@
                                 
                                 <div class="h-1 w-24 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full my-1"></div>
                                 
-                                <p class="text-slate-300 text-base md:text-lg font-light leading-relaxed max-w-xl">${slide.description}</p>
+                                ${slide.description ? `<p class="text-slate-300 text-base md:text-lg font-light leading-relaxed max-w-xl">${slide.description}</p>` : ''}
+                                
+                                <!-- Presenter Card (Merged) -->
+                                <div class="flex items-center gap-4 mt-2 bg-gray-900/60 border border-gray-800/80 p-3.5 rounded-2xl w-full max-w-sm justify-center lg:justify-start">
+                                    <img src="${slide.image}" class="h-20 w-20 md:h-24 md:w-24 rounded-xl object-contain bg-[#0b0f19] border border-orange-500/30" alt="${slide.presenter}">
+                                    <div class="text-left">
+                                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold font-sans">Presented By</p>
+                                        <p class="text-base md:text-lg font-bold text-white font-sans">${slide.presenter}</p>
+                                    </div>
+                                </div>
                                 
                                 <button onclick="nextSlide()" class="mt-4 px-8 py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white rounded-xl text-sm font-bold uppercase tracking-wider transition duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-orange-600/20 flex items-center gap-3">
                                     Start Presentation <i class="fa-solid fa-circle-play animate-pulse"></i>
